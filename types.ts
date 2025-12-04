@@ -111,6 +111,16 @@ export interface TimelineEvent extends CosmicObject {
   };
 }
 
+// Newsletter Subscribers
+export interface NewsletterSubscriber extends CosmicObject {
+  type: 'newsletter-subscribers';
+  metadata: {
+    name: string;
+    email: string;
+    subscribed_date: string;
+  };
+}
+
 // Helper interfaces
 export interface TrackInfo {
   track: number;
@@ -137,6 +147,10 @@ export function isTour(obj: CosmicObject): obj is Tour {
 
 export function isTimelineEvent(obj: CosmicObject): obj is TimelineEvent {
   return obj.type === 'timeline-events';
+}
+
+export function isNewsletterSubscriber(obj: CosmicObject): obj is NewsletterSubscriber {
+  return obj.type === 'newsletter-subscribers';
 }
 
 // Era types
