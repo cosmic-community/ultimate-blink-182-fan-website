@@ -1,5 +1,5 @@
 import { createBucketClient } from '@cosmicjs/sdk'
-import type { Album, Song, BandMember, Tour, TimelineEvent } from '@/types'
+import type { Album, Song, BandMember, Tour, TimelineEvent, NewsletterSubscriber } from '@/types'
 
 export const cosmic = createBucketClient({
   bucketSlug: process.env.COSMIC_BUCKET_SLUG as string,
@@ -241,5 +241,24 @@ export async function searchContent(query: string): Promise<{
       songs: [],
       tours: []
     };
+  }
+}
+
+// Newsletter subscription
+export async function subscribeToNewsletter(name: string, email: string): Promise<NewsletterSubscriber> {
+  try {
+    const response = await cosmic.objects.insertOne({
+      title: email,
+      type: 'newsletter-subscribers',
+      metadata: {
+        name,
+        email,
+        subscribed_date: new Date().toISOString()
+      }
+    });
+    
+    return response.object as NewsletterSubscriber;
+  } catch (error) {
+    throw new Error('Failed to subscribe to newsletter');
   }
 }

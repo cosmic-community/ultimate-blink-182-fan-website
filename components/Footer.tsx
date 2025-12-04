@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import NewsletterForm from './NewsletterForm'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -91,31 +92,9 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
+          {/* Newsletter */}
           <div>
-            <h3 className="font-bold text-lg mb-4">Fan Site</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link href="#" className="text-gray-400 hover:text-primary transition-colors duration-200">
-                  About This Site
-                </Link>
-              </li>
-              <li>
-                <Link href="#" className="text-gray-400 hover:text-primary transition-colors duration-200">
-                  Fan Community
-                </Link>
-              </li>
-              <li>
-                <Link href="#" className="text-gray-400 hover:text-primary transition-colors duration-200">
-                  Submit Content
-                </Link>
-              </li>
-              <li>
-                <Link href="#" className="text-gray-400 hover:text-primary transition-colors duration-200">
-                  Contact Us
-                </Link>
-              </li>
-            </ul>
+            <NewsletterForm />
           </div>
         </div>
 
